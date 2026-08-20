@@ -1,0 +1,789 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dining With Salmon - Mediterranean & European Cuisine</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Prompt & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        med: {
+                            bg: '#FDFBF7',        /* Warm Sand / Cream */
+                            card: '#FFFFFF',
+                            primary: '#C86D51',   /* Terracotta */
+                            primaryHover: '#B0593F',
+                            olive: '#657457',     /* Olive Green */
+                            sand: '#EFECE6',
+                            textDark: '#2C2A29',
+                            textMuted: '#716E6A',
+                            gold: '#D4A359'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #2C2A29;
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Micro-interactions & Custom Animations */
+        .btn-bounce:active {
+            transform: scale(0.95);
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px -10px rgba(200, 109, 81, 0.15);
+        }
+
+        .tab-active {
+            color: #C86D51;
+            border-bottom: 2px solid #C86D51;
+            font-weight: 600;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D9D2C9;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C86D51;
+        }
+
+        @keyframes badgePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+        .badge-anim {
+            animation: badgePulse 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- 1. HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-[#FDFBF7]/90 backdrop-blur-md border-b border-med-sand/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-med-primary/10 flex items-center justify-center text-med-primary group-hover:bg-med-primary group-hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-fish text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-serif text-2xl font-bold tracking-wide text-med-textDark block leading-none">DINING WITH SALMON</span>
+                    <span class="text-[10px] tracking-widest text-med-olive font-medium uppercase">Mediterranean & Italian Kitchen</span>
+                </div>
+            </a>
+
+            <!-- Right Actions: Cart & Contact -->
+            <div class="flex items-center gap-4">
+                <a href="#menu" class="hidden sm:inline-block text-sm font-medium text-med-textMuted hover:text-med-primary transition-colors">
+                    เมนูทั้งหมด
+                </a>
+                
+                <!-- Cart Button -->
+                <button onclick="toggleCart()" class="relative p-3 bg-med-sand/60 hover:bg-med-sand rounded-full text-med-textDark transition-all btn-bounce flex items-center justify-center">
+                    <i class="fa-solid fa-utensils text-lg text-med-textDark"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-med-primary text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow-sm">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative py-12 md:py-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-med-olive/10 text-med-olive text-xs font-semibold tracking-wide">
+                        <i class="fa-solid fa-leaf"></i> สดใหม่ สไตล์เมดิเตอร์เรเนียนแท้
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-med-textDark font-bold leading-tight">
+                        สัมผัสรสชาติแห่ง <br><span class="text-med-primary italic font-normal">Dining With Salmon</span>
+                    </h1>
+                    <p class="text-med-textMuted text-base sm:text-lg max-w-lg mx-auto md:mx-0 font-light">
+                        พิถีพิถันทุกจานด้วยวัตถุดิบนำเข้าเกรดพรีเมียมผสมผสานกลิ่นอายอิตาเลียนและเมดิเตอร์เรเนียน ในราคาที่คุณเข้าถึงได้ พร้อมส่งตรงถึงบ้านคุณ
+                    </p>
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-3.5 bg-med-primary hover:bg-med-primaryHover text-white rounded-full font-medium transition-all shadow-md hover:shadow-lg text-center btn-bounce">
+                            เลือกสั่งอาหารเลย
+                        </a>
+                        <div class="flex items-center gap-2 text-xs text-med-textMuted">
+                            <i class="fa-solid fa-truck-fast text-med-olive text-base"></i>
+                            <span>ส่งเร็วน้ำซุปร้อนสดใหม่ • ชำระปลายทางได้</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hero Image Showcase -->
+                <div class="relative">
+                    <div class="w-full h-[340px] sm:h-[420px] rounded-3xl overflow-hidden shadow-xl bg-med-sand relative">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80" alt="Mediterranean European Food Table" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 text-white">
+                            <p class="font-serif text-xl font-bold">Authentic Italian & Mediterranean</p>
+                            <p class="text-xs text-white/80">ปรุงสดใหม่ทุกออเดอร์ เสิร์ฟความอร่อยระดับพรีเมียม</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MENU SECTION -->
+    <section id="menu" class="py-12 bg-white border-t border-med-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-med-textDark mb-3">เมนูแนะนำประจำฤดูกาล</h2>
+                <p class="text-med-textMuted text-sm sm:text-base">เลือกสรรความอร่อยจาก 4 หมวดหมู่ยอดนิยม</p>
+
+                <!-- Category Navigation Tabs -->
+                <div class="flex items-center justify-center gap-2 sm:gap-6 mt-8 border-b border-med-sand pb-3 overflow-x-auto text-sm">
+                    <button onclick="filterCategory('all')" id="tab-all" class="category-tab px-4 py-2 rounded-full transition-all tab-active whitespace-nowrap">
+                        ทั้งหมด
+                    </button>
+                    <button onclick="filterCategory('soup')" id="tab-soup" class="category-tab px-4 py-2 rounded-full transition-all text-med-textMuted hover:text-med-primary whitespace-nowrap">
+                        <i class="fa-solid fa-bowl-food mr-1.5"></i> ซุป (Soup)
+                    </button>
+                    <button onclick="filterCategory('main')" id="tab-main" class="category-tab px-4 py-2 rounded-full transition-all text-med-textMuted hover:text-med-primary whitespace-nowrap">
+                        <i class="fa-solid fa-utensils mr-1.5"></i> จานหลัก (Main)
+                    </button>
+                    <button onclick="filterCategory('dessert')" id="tab-dessert" class="category-tab px-4 py-2 rounded-full transition-all text-med-textMuted hover:text-med-primary whitespace-nowrap">
+                        <i class="fa-solid fa-ice-cream mr-1.5"></i> ของหวาน (Dessert)
+                    </button>
+                    <button onclick="filterCategory('juice')" id="tab-juice" class="category-tab px-4 py-2 rounded-full transition-all text-med-textMuted hover:text-med-primary whitespace-nowrap">
+                        <i class="fa-solid fa-glass-water mr-1.5"></i> น้ำผลไม้ (Juice)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Food Grid Container -->
+            <div id="food-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Javascript will render menu items here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SIDEBAR CART (SLIDE-OVER DRAWER) -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden pointer-events-none transition-opacity duration-300 opacity-0">
+        <!-- Backdrop -->
+        <div id="cart-backdrop" onclick="toggleCart()" class="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity opacity-0"></div>
+
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div id="cart-content" class="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out pointer-events-auto">
+                
+                <!-- Drawer Header -->
+                <div class="p-6 border-b border-med-sand flex items-center justify-between bg-med-bg">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-bag-shopping text-med-primary text-xl"></i>
+                        <h3 class="font-serif text-xl font-bold text-med-textDark">ตะกร้าอาหารของคุณ</h3>
+                    </div>
+                    <button onclick="toggleCart()" class="w-9 h-9 rounded-full bg-med-sand/60 hover:bg-med-sand flex items-center justify-center text-med-textMuted hover:text-med-textDark transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Cart Items List -->
+                <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                    <!-- Dynamic Cart Items Go Here -->
+                </div>
+
+                <!-- Drawer Footer & Summary -->
+                <div class="p-6 border-t border-med-sand bg-med-bg space-y-4">
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between text-med-textMuted">
+                            <span>ราคารวมสินค้า</span>
+                            <span id="subtotal-price">฿0</span>
+                        </div>
+                        <div class="flex justify-between text-med-textMuted">
+                            <span>ค่าจัดส่ง (ส่งด่วน)</span>
+                            <span id="shipping-price">฿40</span>
+                        </div>
+                        <div class="border-t border-med-sand pt-2 flex justify-between font-bold text-base text-med-textDark">
+                            <span>ยอดชำระสุทธิ</span>
+                            <span id="grand-total-price" class="text-med-primary text-lg">฿0</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openCheckoutModal()" id="checkout-btn" disabled class="w-full py-3.5 bg-med-primary hover:bg-med-primaryHover text-white rounded-xl font-medium transition-all shadow-md btn-bounce disabled:bg-gray-300 disabled:cursor-not-allowed">
+                        ดำเนินการสั่งซื้อและชำระเงิน
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. CHECKOUT MODAL (PAYMENT SYSTEM) -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-med-sand relative p-6 sm:p-8">
+            
+            <button onclick="closeCheckoutModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-med-sand/50 hover:bg-med-sand flex items-center justify-center text-med-textMuted transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="font-serif text-2xl font-bold text-med-textDark mb-1">รายละเอียดการจัดส่งและชำระเงิน</h3>
+            <p class="text-xs text-med-textMuted mb-6">กรอกข้อมูลให้ครบถ้วนเพื่อยืนยันออเดอร์สดใหม่ส่งตรงถึงบ้านคุณ</p>
+
+            <form id="checkout-form" onsubmit="handlePlaceOrder(event)" class="space-y-6">
+                <!-- User Details -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-semibold text-med-olive uppercase tracking-wider">1. ข้อมูลผู้สั่งซื้อ</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-med-textMuted mb-1">ชื่อ-นามสกุล *</label>
+                            <input type="text" required placeholder="เช่น สมชาย ใจดี" class="w-full px-3.5 py-2.5 rounded-lg border border-med-sand focus:outline-none focus:border-med-primary text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-med-textMuted mb-1">เบอร์โทรศัพท์ *</label>
+                            <input type="tel" required placeholder="08X-XXX-XXXX" class="w-full px-3.5 py-2.5 rounded-lg border border-med-sand focus:outline-none focus:border-med-primary text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-med-textMuted mb-1">ที่อยู่สำหรับจัดส่งอาหาร *</label>
+                        <textarea required rows="2" placeholder="บ้านเลขที่, ถนน, แขวง/ตำบล, เขต/อำเภอ, จังหวัด" class="w-full px-3.5 py-2.5 rounded-lg border border-med-sand focus:outline-none focus:border-med-primary text-sm"></textarea>
+                    </div>
+                </div>
+
+                <!-- Payment Options -->
+                <div class="space-y-4 pt-2">
+                    <h4 class="text-sm font-semibold text-med-olive uppercase tracking-wider">2. เลือกช่องทางการชำระเงิน</h4>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <!-- Option COD -->
+                        <label class="cursor-pointer border border-med-sand rounded-xl p-3.5 flex flex-col items-center text-center space-y-2 hover:border-med-primary transition-all has-[:checked]:border-med-primary has-[:checked]:bg-med-primary/5">
+                            <input type="radio" name="paymentMethod" value="cod" checked onchange="togglePaymentUI()" class="hidden">
+                            <i class="fa-solid fa-hand-holding-dollar text-2xl text-med-primary"></i>
+                            <span class="text-xs font-medium text-med-textDark">เก็บเงินปลายทาง (COD)</span>
+                        </label>
+
+                        <!-- Option PromptPay -->
+                        <label class="cursor-pointer border border-med-sand rounded-xl p-3.5 flex flex-col items-center text-center space-y-2 hover:border-med-primary transition-all has-[:checked]:border-med-primary has-[:checked]:bg-med-primary/5">
+                            <input type="radio" name="paymentMethod" value="qr" onchange="togglePaymentUI()" class="hidden">
+                            <i class="fa-solid fa-qrcode text-2xl text-med-primary"></i>
+                            <span class="text-xs font-medium text-med-textDark">สแกน QR Code</span>
+                        </label>
+
+                        <!-- Option Card -->
+                        <label class="cursor-pointer border border-med-sand rounded-xl p-3.5 flex flex-col items-center text-center space-y-2 hover:border-med-primary transition-all has-[:checked]:border-med-primary has-[:checked]:bg-med-primary/5">
+                            <input type="radio" name="paymentMethod" value="card" onchange="togglePaymentUI()" class="hidden">
+                            <i class="fa-solid fa-credit-card text-2xl text-med-primary"></i>
+                            <span class="text-xs font-medium text-med-textDark">บัตรเครดิต/เดบิต</span>
+                        </label>
+                    </div>
+
+                    <!-- Dynamic Payment Info Area -->
+                    <div id="qr-section" class="hidden p-4 rounded-xl bg-med-sand/40 border border-med-sand text-center space-y-3">
+                        <p class="text-xs font-medium text-med-textDark">สแกน QR Code ด้วยแอปธนาคารใดก็ได้เพื่อชำระเงิน</p>
+                        <div class="w-36 h-36 bg-white p-2 mx-auto rounded-lg border border-med-sand flex items-center justify-center">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=PROMPTPAY_MOCK_PAYMENT" alt="Promptpay QR Code" class="w-full h-full object-contain">
+                        </div>
+                        <p class="text-xs text-med-textMuted">พร้อมเพย์: 081-234-5678 (ไดนิ่ง วิธ แซลมอน)</p>
+                        <div class="text-left pt-2">
+                            <label class="block text-xs font-medium text-med-textMuted mb-1">แนบหลักฐานการโอน (สลิป)</label>
+                            <input type="file" accept="image/*" class="w-full text-xs text-med-textMuted file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-med-primary file:text-white hover:file:bg-med-primaryHover">
+                        </div>
+                    </div>
+
+                    <div id="card-section" class="hidden space-y-3 p-4 rounded-xl bg-med-sand/40 border border-med-sand">
+                        <div>
+                            <label class="block text-xs font-medium text-med-textMuted mb-1">หมายเลขบัตร</label>
+                            <input type="text" placeholder="4541 •••• •••• ••••" class="w-full px-3 py-2 rounded border border-med-sand text-xs focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-med-textMuted mb-1">วันหมดอายุ</label>
+                                <input type="text" placeholder="MM/YY" class="w-full px-3 py-2 rounded border border-med-sand text-xs focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-med-textMuted mb-1">CVV</label>
+                                <input type="text" placeholder="123" class="w-full px-3 py-2 rounded border border-med-sand text-xs focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Final Summary -->
+                <div class="border-t border-med-sand pt-4 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-med-textMuted block">ยอดชำระทั้งหมด</span>
+                        <span id="checkout-final-price" class="font-serif text-2xl font-bold text-med-primary">฿0</span>
+                    </div>
+                    <button type="submit" class="px-8 py-3.5 bg-med-primary hover:bg-med-primaryHover text-white rounded-xl font-medium transition-all shadow-md btn-bounce">
+                        ยืนยันการสั่งซื้อ <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. SUCCESS CONFIRMATION MODAL -->
+    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8 text-center space-y-5 shadow-2xl border border-med-sand">
+            <div class="w-16 h-16 bg-med-olive/10 text-med-olive rounded-full flex items-center justify-center mx-auto text-3xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-med-textDark">รับออเดอร์เรียบร้อยแล้ว!</h3>
+            <p class="text-sm text-med-textMuted leading-relaxed">
+                ขอบคุณที่สั่งอาหารกับ Dining With Salmon เชฟของเรากำลังจัดเตรียมอาหารจานโปรดของคุณอย่างพิถีพิถัน และจะจัดส่งถึงคุณโดยเร็วที่สุด
+            </p>
+            <div class="p-4 bg-med-bg rounded-xl border border-med-sand text-left text-xs space-y-1 text-med-textMuted">
+                <p><span class="font-semibold text-med-textDark">รหัสคำสั่งซื้อ:</span> <span id="order-id-display">#DWS-88291</span></p>
+                <p><span class="font-semibold text-med-textDark">การชำระเงิน:</span> <span id="order-payment-display">เก็บเงินปลายทาง</span></p>
+                <p><span class="font-semibold text-med-textDark">ระยะเวลาจัดส่งโดยประมาณ:</span> 25 - 35 นาที</p>
+            </div>
+            <button onclick="closeSuccessModal()" class="w-full py-3 bg-med-primary hover:bg-med-primaryHover text-white rounded-xl font-medium transition-all btn-bounce">
+                กลับสู่หน้าหลัก
+            </button>
+        </div>
+    </div>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-med-textDark text-white pt-12 pb-8 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10 text-sm">
+            <div class="space-y-3">
+                <span class="font-serif text-xl font-bold text-med-gold block">DINING WITH SALMON</span>
+                <p class="text-white/70 text-xs leading-relaxed">
+                    อาหารยุโรปสไตล์เมดิเตอร์เรเนียน-อิตาเลียน รสชาติละมุน ปรุงด้วยความใส่ใจ รสสัมผัสที่เป็นเอกลักษณ์ในราคาที่จริงใจ
+                </p>
+            </div>
+            <div class="space-y-2">
+                <h5 class="font-semibold text-white text-sm">เวลาทำการ</h5>
+                <p class="text-xs text-white/70">เปิดบริการทุกวัน: 10:30 น. - 21:30 น.</p>
+                <p class="text-xs text-white/70">จัดส่งด่วนพื้นที่กรุงเทพและปริมณฑล</p>
+            </div>
+            <div class="space-y-2">
+                <h5 class="font-semibold text-white text-sm">ติดต่อเรา</h5>
+                <p class="text-xs text-white/70"><i class="fa-solid fa-phone mr-1.5 text-med-gold"></i> 02-123-4567</p>
+                <p class="text-xs text-white/70"><i class="fa-solid fa-location-dot mr-1.5 text-med-gold"></i> สุขุมวิท ซอย 31 กรุงเทพมหานคร</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/40 gap-4">
+            <p>© 2026 Dining With Salmon. All Rights Reserved.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-white transition-colors">นโยบายความเป็นส่วนตัว</a>
+                <a href="#" class="hover:text-white transition-colors">เงื่อนไขการสั่งซื้อ</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. MENU DATA
+        const menuData = [
+            // SOUP (2 Items)
+            {
+                id: 'soup-1',
+                name: 'ซุปกุ้งและอาหารทะเลสไตล์เมดิเตอร์เรเนียน',
+                englishName: 'Classic Bouillabaisse Soup',
+                category: 'soup',
+                price: 220,
+                image: 'https://images.unsplash.com/photo-1560684352-8497838a2229?auto=format&fit=crop&w=600&q=80',
+                description: 'ซุปเคี่ยวน้ำสต๊อกซีฟู้ดหอมกลิ่นแซฟฟรอน เสิร์ฟพร้อมกุ้งสด หอยเชลล์ และหอยแมลงภู่'
+            },
+            {
+                id: 'soup-2',
+                name: 'ซุปมะเขือเทศทัสกานีอบขนมปัง',
+                englishName: 'Tuscan Tomato Basil Soup',
+                category: 'soup',
+                price: 150,
+                image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80',
+                description: 'ซุปมะเขือเทศอิตาเลียนเข้มข้น หอมใบโหระพาอิตาเลียน และน้ำมันมะกอกเอ็กซ์ตร้าเวอร์จิ้น'
+            },
+
+            // MAIN COURSE (5 Items - Strictly Curated Seabass Image)
+            {
+                id: 'main-1',
+                name: 'สเต็กเนื้อริบอายย่างซอสโรสแมรี่',
+                englishName: 'Grilled Rosemary Ribeye Steak',
+                category: 'main',
+                price: 490,
+                image: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=600&q=80',
+                description: 'เนื้อริบอายออสเตรเลียย่างความสุกพอดี นุ่มฉ่ำ เสิร์ฟคู่มันฝรั่งอบและเนยโรสแมรี่'
+            },
+            {
+                id: 'main-2',
+                name: 'พาสต้าแทรกเกลียตเตลเล่ซอสทรัฟเฟิล',
+                englishName: 'Tagliatelle Truffle Cream Pasta',
+                category: 'main',
+                price: 320,
+                image: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=600&q=80',
+                description: 'เส้นพาสต้าสดคลุกเคล้าซอสครีมเห็ดทรัฟเฟิลขาวเข้มข้น โรยพาร์เมซานชีสอิตาลีแท้'
+            },
+            {
+                id: 'main-3',
+                name: 'ปลากะพงย่างสไตล์เมดิเตอร์เรเนียน',
+                englishName: 'Mediterranean Pan-Seared Seabass',
+                category: 'main',
+                price: 360,
+                image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80',
+                description: 'ปลากะพงเนื้อขาวนุ่มหนังกรอบ ราดซอสเคเปอร์ เลมอน มะเขือเทศเชอร์รี่ และมะกอกดำ'
+            },
+            {
+                id: 'main-4',
+                name: 'พิซซ่าเนเปิลส์ทรัฟเฟิลและพาร์มาแฮม',
+                englishName: 'Neapolitan Truffle & Parma Ham Pizza',
+                category: 'main',
+                price: 380,
+                image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80',
+                description: 'พิซซ่าแป้งหมักยาวนาน 48 ชม. อบเตาถ่าน ท็อปด้วยพาร์มาแฮม ซอสทรัฟเฟิล และผักร็อกเก็ต'
+            },
+            {
+                id: 'main-5',
+                name: 'สเต็กอกเป็ดซอสส้มซอร์เรนโต้',
+                englishName: 'Pan-Roasted Duck Breast with Orange Glaze',
+                category: 'main',
+                price: 390,
+                image: 'https://images.unsplash.com/photo-1518492104633-130d0cc84637?auto=format&fit=crop&w=600&q=80',
+                description: 'อกเป็ดนุ่มฉ่ำหนังกรอบ ราดซอสส้มอิตาเลียนกลิ่นหอมอมเปรี้ยวหวานกลมกล่อม'
+            },
+
+            // DESSERTS (2 Items)
+            {
+                id: 'dessert-1',
+                name: 'ทิรามิสุสูตรต้นตำรับอิตาเลียน',
+                englishName: 'Classic Italian Tiramisu',
+                category: 'dessert',
+                price: 160,
+                image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80',
+                description: 'ขนมปังเลดี้ฟิงเกอร์แช่กาแฟเอสเปรสโซ ชุ่มฉ่ำด้วยชีสมาสคาร์โปเน นุ่มละมุนลิ้น'
+            },
+            {
+                id: 'dessert-2',
+                name: 'พานาคอตต้าเบอร์รี่สดซอสราสเบอร์รี่',
+                englishName: 'Vanilla Panna Cotta with Wild Berries',
+                category: 'dessert',
+                price: 140,
+                image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80',
+                description: 'พานาคอตต้าฝักวานิลลาแท้ หอมหวานนุ่มนวล ราดซอสมิกซ์เบอร์รี่รสเปรี้ยวอมหวานสดชื่น'
+            },
+
+            // JUICES - 4 VARIETIES
+            {
+                id: 'juice-1',
+                name: 'น้ำส้มบลัดออเรนจ์ซิซิลี',
+                englishName: 'Sicilian Blood Orange Juice',
+                category: 'juice',
+                price: 95,
+                image: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80',
+                description: 'น้ำส้มบลัดออเรนจ์คั้นสด 100% หวานฉ่ำซ่อนเปรี้ยว อุดมด้วยวิตามินซีสูง'
+            },
+            {
+                id: 'juice-2',
+                name: 'น้ำเลมอนเนดมิ้นต์สไตล์เมดิเตอร์เรเนียน',
+                englishName: 'Mediterranean Mint Lemonade',
+                category: 'juice',
+                price: 85,
+                image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
+                description: 'เลมอนคั้นสดผสมใบมิ้นต์หอมเย็น เติมความสดชื่นคลายร้อนอย่างลงตัว'
+            },
+            {
+                id: 'juice-3',
+                name: 'น้ำทับทิมสกัดเย็นสด',
+                englishName: 'Cold-Pressed Wild Pomegranate Juice',
+                category: 'juice',
+                price: 110,
+                image: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80',
+                description: 'น้ำทับทิมเมดิเตอร์เรเนียนสกัดเย็นเข้มข้น ไม่ใส่น้ำตาล เพิ่มความสดชื่นทันที'
+            },
+            {
+                id: 'juice-4',
+                name: 'น้ำองุ่นขาวสกัดผสมดอกเอลเดอร์ฟลาวเวอร์',
+                englishName: 'White Grape & Elderflower Juice',
+                category: 'juice',
+                price: 105,
+                image: 'https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&w=600&q=80',
+                description: 'น้ำองุ่นขาวคั้นสด หอมกลิ่นอโรมาจากดอกเอลเดอร์ฟลาวเวอร์ นุ่มนวลผ่อนคลาย'
+            }
+        ];
+
+        // 2. STATE MANAGEMENT
+        let cart = [];
+        const shippingFee = 40;
+
+        // 3. RENDER MENU ITEMS
+        function renderMenu(category = 'all') {
+            const grid = document.getElementById('food-grid');
+            grid.innerHTML = '';
+
+            const filteredData = category === 'all' 
+                ? menuData 
+                : menuData.filter(item => item.category === category);
+
+            filteredData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-med-card rounded-2xl overflow-hidden border border-med-sand card-hover flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-48 w-full overflow-hidden bg-med-sand">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-med-textDark font-bold text-xs px-3 py-1 rounded-full shadow-sm">
+                                ฿${item.price}
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div>
+                                <h3 class="font-serif font-bold text-base text-med-textDark leading-snug">${item.name}</h3>
+                                <p class="text-[11px] text-med-olive font-medium italic">${item.englishName}</p>
+                            </div>
+                            <p class="text-xs text-med-textMuted line-clamp-2 font-light">${item.description}</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="addToCart('${item.id}', event)" class="w-full py-2.5 bg-med-sand/70 hover:bg-med-primary hover:text-white text-med-textDark rounded-xl text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-2 btn-bounce">
+                            <i class="fa-solid fa-plus text-xs"></i> เพิ่มลงตะกร้า
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // 4. FILTER TAB NAVIGATION
+        function filterCategory(category) {
+            // Update Tab UI
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('tab-active');
+                tab.classList.add('text-med-textMuted');
+            });
+
+            const activeTab = document.getElementById(`tab-${category}`);
+            if(activeTab) {
+                activeTab.classList.add('tab-active');
+                activeTab.classList.remove('text-med-textMuted');
+            }
+
+            renderMenu(category);
+        }
+
+        // 5. CART OPERATIONS
+        function addToCart(itemId, event) {
+            const item = menuData.find(i => i.id === itemId);
+            if (!item) return;
+
+            const existing = cart.find(i => i.id === itemId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+
+            // Button micro-interaction
+            if(event && event.currentTarget) {
+                const btn = event.currentTarget;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = `<i class="fa-solid fa-check text-xs"></i> เพิ่มแล้ว`;
+                btn.classList.add('bg-med-olive', 'text-white');
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('bg-med-olive', 'text-white');
+                }, 800);
+            }
+
+            updateCartUI();
+        }
+
+        function updateQuantity(itemId, delta) {
+            const index = cart.findIndex(i => i.id === itemId);
+            if (index !== -1) {
+                cart[index].quantity += delta;
+                if (cart[index].quantity <= 0) {
+                    cart.splice(index, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            // Badge Counter Animation
+            const countEl = document.getElementById('cart-count');
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            countEl.innerText = totalCount;
+            countEl.classList.remove('badge-anim');
+            void countEl.offsetWidth; // trigger reflow
+            countEl.classList.add('badge-anim');
+
+            // Cart Items Rendering
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-med-textMuted space-y-3">
+                        <i class="fa-solid fa-basket-shopping text-4xl text-med-sand"></i>
+                        <p class="text-sm font-medium">ยังไม่มีรายการอาหารในตะกร้า</p>
+                        <p class="text-xs text-med-textMuted">เลือกอาหารอร่อยๆ เติมใส่ตะกร้าได้เลย</p>
+                    </div>
+                `;
+                document.getElementById('checkout-btn').disabled = true;
+            } else {
+                document.getElementById('checkout-btn').disabled = false;
+                
+                cart.forEach(item => {
+                    const el = document.createElement('div');
+                    el.className = 'flex items-center justify-between gap-3 p-3 bg-med-bg rounded-xl border border-med-sand';
+                    el.innerHTML = `
+                        <img src="${item.image}" class="w-14 h-14 rounded-lg object-cover bg-med-sand">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs font-semibold text-med-textDark truncate">${item.name}</h4>
+                            <p class="text-xs text-med-primary font-bold">฿${item.price * item.quantity}</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white px-2 py-1 rounded-lg border border-med-sand">
+                            <button onclick="updateQuantity('${item.id}', -1)" class="w-5 h-5 flex items-center justify-center text-med-textMuted hover:text-med-primary text-xs">
+                                <i class="fa-solid fa-minus"></i>
+                            </button>
+                            <span class="text-xs font-bold text-med-textDark w-4 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.id}', 1)" class="w-5 h-5 flex items-center justify-center text-med-textMuted hover:text-med-primary text-xs">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(el);
+                });
+            }
+
+            // Calculation
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const grandTotal = subtotal > 0 ? subtotal + shippingFee : 0;
+
+            document.getElementById('subtotal-price').innerText = `฿${subtotal}`;
+            document.getElementById('shipping-price').innerText = subtotal > 0 ? `฿${shippingFee}` : '฿0';
+            document.getElementById('grand-total-price').innerText = `฿${grandTotal}`;
+            document.getElementById('checkout-final-price').innerText = `฿${grandTotal}`;
+        }
+
+        // 6. TOGGLE DRAWER & MODALS
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            const content = document.getElementById('cart-content');
+
+            if (drawer.classList.contains('pointer-events-none')) {
+                // Open
+                drawer.classList.remove('pointer-events-none', 'opacity-0');
+                backdrop.classList.remove('opacity-0');
+                content.classList.remove('translate-x-full');
+            } else {
+                // Close
+                content.classList.add('translate-x-full');
+                backdrop.classList.add('opacity-0');
+                setTimeout(() => {
+                    drawer.classList.add('pointer-events-none', 'opacity-0');
+                }, 300);
+            }
+        }
+
+        function openCheckoutModal() {
+            toggleCart(); // close drawer
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+            }, 10);
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function togglePaymentUI() {
+            const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+            const qrSection = document.getElementById('qr-section');
+            const cardSection = document.getElementById('card-section');
+
+            qrSection.classList.add('hidden');
+            cardSection.classList.add('hidden');
+
+            if (method === 'qr') {
+                qrSection.classList.remove('hidden');
+            } else if (method === 'card') {
+                cardSection.classList.remove('hidden');
+            }
+        }
+
+        // 7. ORDER SUBMISSION
+        function handlePlaceOrder(event) {
+            event.preventDefault();
+            
+            const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+            let methodText = 'ชำระเงินปลายทาง (COD)';
+            if (method === 'qr') methodText = 'สแกน QR Code (โอนเงิน)';
+            if (method === 'card') methodText = 'บัตรเครดิต/เดบิต';
+
+            // Generate Random Order ID
+            const orderId = '#DWS-' + Math.floor(10000 + Math.random() * 90000);
+
+            document.getElementById('order-id-display').innerText = orderId;
+            document.getElementById('order-payment-display').innerText = methodText;
+
+            // Reset Cart & Close Checkout
+            cart = [];
+            updateCartUI();
+            closeCheckoutModal();
+
+            // Open Success Modal
+            setTimeout(() => {
+                const successModal = document.getElementById('success-modal');
+                successModal.classList.remove('hidden');
+                setTimeout(() => {
+                    successModal.classList.remove('opacity-0');
+                }, 10);
+            }, 350);
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Initialize App on DOM Ready
+        window.onload = function() {
+            renderMenu('all');
+            updateCartUI();
+        };
+    </script>
+</body>
+</html>
